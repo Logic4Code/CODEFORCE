@@ -1,66 +1,53 @@
 #include <bits/stdc++.h>
 using namespace std;
-map<int, int> c;
-vector<int>b;
-int pow(int o){
-    int num=1;
-    for (int i = 0; i < o; i++)
-    {
-       num*=2;
-    }
-    return num;
-}
+
 int main()
 {
-    int t;
-    cin >> t;
-    while (t--)
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    string s;
+    cin >> s;
+    string p;
+    cin >> p;
+    char c;
+    string ans = "";
+    vector<int> x(26, -1);
+    for (int i = 1; i < s.size(); i++)
     {
-        int n;
-        cin >> n;
-        int r = 0;
-        for (int i = 1; i <= n; i++)
+        if (x[s[i] - 'a'] == -1)
         {
-            r = r ^ i;
+            x[s[i] - 'a'] = i;
         }
-        vector<int> a(32, 0);
-        for (int i = 1; i <= n; i++)
+    }
+
+    int si = -1, pi = -1;
+    int l = INT_MAX;
+    bool z = false;
+
+    for (int i = 0; i < p.size() - 1; i++)
+    {
+        if (x[p[i] - 'a'] != -1)
         {
-            int y = i;
-            for (int j = 0; j < 32; j++)
+            int len = (x[p[i] - 'a'] + 1) + (p.size() - 1 - i);
+            if (len < l)
             {
-                if (y % 2 == 1)a[j]++;
-                y = y / 2;
+                l = len;
+                si = x[p[i] - 'a'];
+                pi = i;
+                z = true;
             }
         }
-        int h = -1;
-        for (int i = 31; i>=0; i--)
-        {
-            if (a[i] > 0)
-            {
-                h = i;
-                break;
-            }
-        }
-        for (int i = h + 1; i >= 1; i--)
-        {
-            if (a[i] % 2 == 0)
-            {
-                b.push_back(i-1);
-                a[i]++;
-                a[i - 1]--;
-            }  
-        }
-     for (int i=0;i<b.size();i++)
-     {
-        int p=b[i];
-        c[pow(p)]=1; 
-     }
-     for (int i = 1; i <=n; i++)
-     {
-       if(c[i]==1) cout<<1<<" ";
-       else cout<<0<<" ";
-     }
-     cout<<endl;
+    }
+    if (z)
+    {
+        for (int j = 0; j <= si; j++)
+            ans += s[j];
+        for (int j = pi + 1; j < p.size(); j++)
+            ans += p[j];
+        cout << ans << endl;
+    }
+    else
+    {
+        cout << -1 << endl;
     }
 }
